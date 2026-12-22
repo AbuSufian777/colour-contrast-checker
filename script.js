@@ -2,6 +2,7 @@ const textColour = document.getElementById("textColour");
 const backgroundColour = document.getElementById("backgroundColour");
 const textHex = document.getElementById("textHex");
 const backgroundHex = document.getElementById("backgroundHex");
+const swapColours = document.getElementById("swapColours");
 const preview = document.getElementById("preview");
 const ratioOutput = document.getElementById("ratio");
 const errorOutput = document.getElementById("error");
@@ -65,8 +66,16 @@ function syncFromColour(colourInput, hexInput) {
   render();
 }
 
+function swap() {
+  const currentText = textHex.value;
+  textHex.value = backgroundHex.value;
+  backgroundHex.value = currentText;
+  render();
+}
+
 textColour.addEventListener("input", () => syncFromColour(textColour, textHex));
 backgroundColour.addEventListener("input", () => syncFromColour(backgroundColour, backgroundHex));
 textHex.addEventListener("input", render);
 backgroundHex.addEventListener("input", render);
+swapColours.addEventListener("click", swap);
 render();
