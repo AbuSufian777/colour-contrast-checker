@@ -5,6 +5,7 @@ A small accessible web tool for checking WCAG colour contrast ratios between tex
 ## Features
 
 - Choose text and background colours with colour pickers or six-digit hex values.
+- Swap the text and background colours with one button.
 - See a live preview of normal and large text.
 - View the contrast ratio and pass/fail results for WCAG AA and AAA, for both normal and large text.
 - No build step or external dependencies.
