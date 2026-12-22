@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Colour Contrast Checker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Colour Contrast Checker</h1>
+    <p class="intro">Check whether text and background colours meet WCAG contrast guidance.</p>
+    <section class="controls" aria-label="Colour choices">
+      <div class="field">
+        <label for="textColour">Text colour</label>
+        <div class="inputs">
+          <input type="color" id="textColour" value="#1f2937">
+          <input type="text" id="textHex" value="#1f2937" maxlength="7" spellcheck="false" aria-label="Text colour hex value">
+        </div>
+      </div>
+      <div class="field">
+        <label for="backgroundColour">Background colour</label>
+        <div class="inputs">
+          <input type="color" id="backgroundColour" value="#ffffff">
+          <input type="text" id="backgroundHex" value="#ffffff" maxlength="7" spellcheck="false" aria-label="Background colour hex value">
+        </div>
+      </div>
+    </section>
+    <section class="preview" id="preview" aria-label="Preview">
+      <p class="preview-large">Large preview text</p>
+      <p>Normal preview text shows how readable this colour pair is.</p>
+    </section>
+    <section class="results" aria-live="polite">
+      <p class="ratio">Contrast ratio: <strong id="ratio">-</strong></p>
+      <ul>
+        <li>AA normal text <span id="aaNormal"></span></li>
+        <li>AA large text <span id="aaLarge"></span></li>
+        <li>AAA normal text <span id="aaaNormal"></span></li>
+        <li>AAA large text <span id="aaaLarge"></span></li>
+      </ul>
+      <p class="error" id="error"></p>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
