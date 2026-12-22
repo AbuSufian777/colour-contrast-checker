@@ -108,3 +108,23 @@ input[type="text"] {
   color: #b91c1c;
   font-weight: 700;
 }
+.swap {
+  margin-bottom: 20px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #1f2937;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.swap:hover {
+  background: #374151;
+}
+
+.swap:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
