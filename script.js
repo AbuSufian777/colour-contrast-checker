@@ -14,7 +14,15 @@ const results = [
 ];
 
 function isValidHex(value) {
-  return /^#[0-9a-f]{6}$/i.test(value);
+  return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(value);
+}
+
+function normalizeHex(value) {
+  const hex = value.trim().toLowerCase();
+  if (/^#[0-9a-f]{3}$/.test(hex)) {
+    return "#" + hex[1] + hex[1] + hex[2] + hex[2] + hex[3] + hex[3];
+  }
+  return hex;
 }
 
 function channelLuminance(value) {
@@ -36,10 +44,10 @@ function contrastRatio(first, second) {
 }
 
 function render() {
-  const text = textHex.value.trim().toLowerCase();
-  const background = backgroundHex.value.trim().toLowerCase();
-  if (!isValidHex(text) || !isValidHex(background)) {
-    errorOutput.textContent = "Enter both colours as six-digit hex values, such as #1f2937.";
+  const rawText = textHex.value.trim().toLowerCase();
+  const rawBackground = backgroundHex.value.trim().toLowerCase();
+  if (!isValidHex(rawText) || !isValidHex(rawBackground)) {
+    errorOutput.textContent = "Enter both colours as hex values, such as #1f2937 or #fff.";
     ratioOutput.textContent = "-";
     results.forEach(([element]) => {
       element.textContent = "";
@@ -47,6 +55,8 @@ function render() {
     });
     return;
   }
+  const text = normalizeHex(rawText);
+  const background = normalizeHex(rawBackground);
   errorOutput.textContent = "";
   textColour.value = text;
   backgroundColour.value = background;
